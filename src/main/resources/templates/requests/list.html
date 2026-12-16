@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Solicitudes de ' + ${pet.name} + ' | PetMatch Mini')}"></head>
+<body>
+    <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+
+    <main class="page-container">
+        <section class="content-panel">
+            <h1>Solicitudes de apoyo para <span th:text="${pet.name}">Mascota</span></h1>
+
+            <div class="form-actions">
+                <a class="button-link" th:href="@{/pets/{petId}/requests/new(petId=${pet.id})}">Nueva solicitud</a>
+                <a class="secondary-link" th:href="@{/pets/{id}(id=${pet.id})}">Volver a la mascota</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(requests)}" class="empty-state">
+                <p>No hay solicitudes registradas para esta mascota.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(requests)}" class="cards-grid">
+                <article class="pet-card" th:each="req : ${requests}">
+                    <h2 th:text="${req.type}">Tipo</h2>
+                    <p><strong>Estado:</strong> <span th:text="${req.status}">OPEN</span></p>
+                    <p><strong>Solicitante:</strong> <span th:text="${req.requesterName}">Nombre</span></p>
+                    <p th:if="${req.notes != null and !req.notes.isBlank()}">
+                        <strong>Notas:</strong> <span th:text="${req.notes}">Notas</span>
+                    </p>
+
+                    <div th:if="${isAdmin and req.open}" class="form-actions" style="margin-top: 1rem;">
+                        <form th:action="@{/pets/{petId}/requests/{requestId}/complete(petId=${pet.id}, requestId=${req.id})}" method="post">
+                            <button type="submit" class="button-link">Completar</button>
+                        </form>
+
+                        <form th:action="@{/pets/{petId}/requests/{requestId}/cancel(petId=${pet.id}, requestId=${req.id})}" method="post">
+                            <button type="submit" class="danger-button">Cancelar</button>
+                        </form>
+
+                        <a class="secondary-link" th:href="@{/pets/{petId}/requests/{requestId}/replace(petId=${pet.id}, requestId=${req.id})}">
+                            Reemplazar
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

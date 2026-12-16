@@ -1,0 +1,31 @@
+<nav th:fragment="navigation" class="navbar navbar-expand-lg navbar-dark shadow px-4 py-3" style="background-color: #0f172a !important;">
+    <div class="container-fluid">
+        <!-- Logo / Título a la izquierda -->
+        <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2 text-white text-decoration-none" href="/" th:href="@{/}">
+            🐾 PetMatch Mini
+        </a>
+
+        <!-- Botón responsive para móviles -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Enlaces alineados a la derecha -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center gap-3">
+                <li class="nav-item">
+                    <a class="nav-link text-light px-2" href="/" th:href="@{/}">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light px-2" href="/about" th:href="@{/about}">Acerca de</a>
+                </li>
+                <li class="nav-item ms-2">
+                    <a class="btn btn-outline-light btn-sm px-3 py-2" href="/login" th:href="@{/login}">Iniciar sesión</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-primary btn-sm px-3 py-2 fw-semibold" style="background-color: #2563eb; border: none;" href="/register" th:href="@{/register}">Registrarse</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

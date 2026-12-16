@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Catálogo | PetMatch Mini')}"></head>
+<body>
+    <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+
+    <main class="page-container">
+        <section class="content-panel">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>Catálogo de mascotas</h1>
+                    <p>Consulta y administra las mascotas del catálogo.</p>
+                </div>
+                <a th:if="${isAdmin}" class="button-link" th:href="@{/pets/new}">Registrar mascota</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(pets)}" class="empty-state">
+                <p>No hay mascotas registradas todavía.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(pets)}" class="cards-grid">
+                <article class="pet-card" th:each="pet : ${pets}">
+                    <h2 th:text="${pet.name}">Nombre</h2>
+                    <p>Especie: <span th:text="${pet.species}">Especie</span></p>
+                    <p>Edad: <span th:text="${pet.age}">0</span> años</p>
+
+                    <div class="card-actions">
+                        <a class="button-link" th:href="@{/pets/{id}(id=${pet.id})}">Ver detalle</a>
+                        <a th:if="${isAdmin}" class="secondary-link" th:href="@{/pets/{id}/edit(id=${pet.id})}">Editar</a>
+
+                        <form th:if="${isAdmin}" th:action="@{/pets/{id}/delete(id=${pet.id})}" method="post" style="margin-top: 0.5rem;">
+                            <button type="submit" class="danger-button">Eliminar</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
